@@ -45,7 +45,7 @@
         <!-- The datasource resilience pair (PatientPgDriver/DbRetry, and the rule that checks the
              block). They move together: the rule names the driver as a string. -->
         <qits.db-core.version>2026.1107.191249</qits.db-core.version>
-        <qits.arch-rules.version>2026.1113.14706</qits.arch-rules.version>
+        <qits.arch-rules.version>2026.1130.202517</qits.arch-rules.version>
         <!-- Machine identity: the rollout gate every sibling shares. -->
         <qits.auth-core.version>2026.1129.90331</qits.auth-core.version>
         <!-- Caller stamping on inbound and outbound HTTP. -->
@@ -57,12 +57,12 @@
              documentation under service/target/userstories/, which the java-service release recipe
              publishes as @userflows/qits-toggles. -->
         <qits.userflows.version>2026.1106.205</qits.userflows.version>
-        <qits.service-mock.version>2026.1106.507</qits.service-mock.version>
+        <qits.service-mock.version>2026.1130.221817</qits.service-mock.version>
         <qits.pact-consumer.version>2026.1106.507</qits.pact-consumer.version>
         <!-- The providers this service is a consumer of (qits-2714): their golden masters, which
              contracts/consumer/ writes this service's pacts from. -->
-        <qits.maintenance-golden-masters.version>2026.1126.192119</qits.maintenance-golden-masters.version>
-        <qits.projects-golden-masters.version>2026.1128.215603</qits.projects-golden-masters.version>
+        <qits.maintenance-golden-masters.version>2026.1201.193959</qits.maintenance-golden-masters.version>
+        <qits.projects-golden-masters.version>2026.1201.221321</qits.projects-golden-masters.version>
         <qits.maven.repository.url>https://registry.qits.wohlben.eu/artifacts/maven/maven</qits.maven.repository.url>
         <!-- Real PostgreSQL binaries as a maven dependency, spawned by the suite: a clone tests
              green with NO DOCKER, so no Testcontainers and no dev services. -->
