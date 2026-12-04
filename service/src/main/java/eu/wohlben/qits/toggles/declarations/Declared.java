@@ -24,4 +24,45 @@ public class Declared {
               "Smoke toggle of qits-toggles itself: proves evaluation and, since no pact uses it,"
                   + " retirement live.")
           .defaultValue(false);
+
+  // --- the githost move to Go (epic qits-3133, qits-3142) -----------------------------------------
+  // Four stages, flipped in this order and each back on its own. While one is off, its consumers
+  // use the Java githost exactly as before. Removal ticket: qits-3168, after the cutover qits-3154.
+
+  /** Stage 1: CI slot clones and fetches, and the runner-node mirror's upstream. */
+  @Produces
+  static final Toggle GITHOST_GO_CI_READS =
+      Toggle.bool("githost-go-ci-reads")
+          .description(
+              "Stage 1 of the githost move (qits-3133): CI slots clone and fetch from the Go"
+                  + " githost, and so does the runner-node mirror. Removed by qits-3168.")
+          .defaultValue(false);
+
+  /** Stage 2: every service's REST reads of githost. */
+  @Produces
+  static final Toggle GITHOST_GO_API_READS =
+      Toggle.bool("githost-go-api-reads")
+          .description(
+              "Stage 2 of the githost move (qits-3133): services read githost's REST API (CI"
+                  + " config, deployment specs, maintenance, release reads, code pages) from the Go"
+                  + " githost. Removed by qits-3168.")
+          .defaultValue(false);
+
+  /** Stage 3: workspace, agent and desk clones and fetches. */
+  @Produces
+  static final Toggle GITHOST_GO_AGENT_READS =
+      Toggle.bool("githost-go-agent-reads")
+          .description(
+              "Stage 3 of the githost move (qits-3133): workspaces, agents and the desk clone and"
+                  + " fetch from the Go githost. Removed by qits-3168.")
+          .defaultValue(false);
+
+  /** Stage 4: git pushes and every repository-changing API call. */
+  @Produces
+  static final Toggle GITHOST_GO_WRITES =
+      Toggle.bool("githost-go-writes")
+          .description(
+              "Stage 4 of the githost move (qits-3133): git pushes and every repository-changing"
+                  + " API call go to the Go githost. Removed by qits-3168.")
+          .defaultValue(false);
 }
