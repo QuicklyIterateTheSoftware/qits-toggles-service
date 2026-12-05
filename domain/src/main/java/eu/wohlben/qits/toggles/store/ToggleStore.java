@@ -413,7 +413,12 @@ public class ToggleStore {
     }
   }
 
-  /** {@link #read} in one repeatable-read transaction, so a toggle's version and rules agree. */
+  /**
+   * {@link #read} in one repeatable-read transaction, so a toggle's version and rules agree. The
+   * connection goes back to read committed after it: a freeze insert at repeatable read fails with
+   * "could not serialize access" when another evaluation of the same chain commits its freeze while
+   * ours waits, where read committed does nothing and reads that freeze back.
+   */
   private static List<StoredToggle> snapshot(Connection db, String slug) throws SQLException {
     db.setAutoCommit(false);
     db.setTransactionIsolation(Connection.TRANSACTION_REPEATABLE_READ);
@@ -421,6 +426,7 @@ public class ToggleStore {
       return read(db, slug);
     } finally {
       db.rollback();
+      db.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
     }
   }
 
