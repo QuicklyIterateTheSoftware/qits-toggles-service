@@ -60,8 +60,8 @@ public class ProviderStates {
   /**
    * The list and read doors with a usage row: the smoke toggle redeclared fresh, last used at
    * {@value #LAST_USED_AT} and holding the open removal ticket {@value #REMOVAL_TICKET}, asked by
-   * {@value #ADMIN_BEARER}. Every other state leaves the smoke toggle without a usage row: {@link
-   * #redeclare} deletes its toggle row, and {@code toggle_usage} goes with it (cascade).
+   * {@value #ADMIN_BEARER}. Every other state leaves every toggle without a usage row: {@link
+   * #redeclare} deletes every toggle row, and {@code toggle_usage} goes with it (cascade).
    */
   public static final String A_TOGGLE_HAS_AN_OPEN_REMOVAL_TICKET_ASKED_BY_AN_ADMIN =
       "a toggle has an open removal ticket, asked by an admin";
@@ -253,7 +253,7 @@ public class ProviderStates {
   }
 
   private Setup aToggleSlugIsNotDeclared() {
-    store.reconcile(declarations.forReconcile());
+    redeclare(SLUG);
     grantConsumer();
     return params(CONSUMER_BEARER, UNDECLARED_SLUG);
   }
@@ -278,14 +278,11 @@ public class ProviderStates {
     try (Connection db = toggles.getConnection();
         PreparedStatement age =
             db.prepareStatement(
-                "update toggles.toggle set first_declared_at = now() - interval '4 days'");
-        PreparedStatement usage = db.prepareStatement("delete from toggles.toggle_usage")) {
+                "update toggles.toggle set first_declared_at = now() - interval '4 days'")) {
       age.executeUpdate();
-      usage.executeUpdate();
     } catch (SQLException e) {
       throw new IllegalStateException("could not age the declared toggles", e);
     }
-    peers.reset();
     grantConsumer();
     return params(CONSUMER_BEARER, SLUG);
   }
@@ -298,18 +295,21 @@ public class ProviderStates {
   }
 
   /**
-   * {@code slug} as a fresh declaration: its row deleted and reconciled again from the declarations,
-   * so it is back at version 0 with its one STATIC rule, whatever an earlier state did to it.
+   * The baseline every state starts from, whatever an earlier state did: every toggle row deleted
+   * (its rules, freezes and usage go with it, by cascade) and reconciled again from the
+   * declarations, so each declared toggle is back at version 0 with its one STATIC rule, first
+   * declared now, with no usage row and no removal ticket; and {@link FakePeers} back to an empty
+   * ticket book. Clearing only the slug a state names is not enough: the retirement run ages and
+   * tickets every declared toggle, and a later state's list would carry those tickets (qits-3223).
    */
   private void redeclare(String slug) {
     try (Connection db = toggles.getConnection();
-        PreparedStatement delete =
-            db.prepareStatement("delete from toggles.toggle where slug = ?")) {
-      delete.setString(1, slug);
+        PreparedStatement delete = db.prepareStatement("delete from toggles.toggle")) {
       delete.executeUpdate();
     } catch (SQLException e) {
-      throw new IllegalStateException("could not clear the toggle " + slug, e);
+      throw new IllegalStateException("could not clear the toggles before staging " + slug, e);
     }
     store.reconcile(declarations.forReconcile());
+    peers.reset();
   }
 }
