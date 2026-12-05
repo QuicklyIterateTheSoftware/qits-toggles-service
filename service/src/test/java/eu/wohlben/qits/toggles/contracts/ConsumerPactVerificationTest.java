@@ -125,26 +125,6 @@ class ConsumerPactVerificationTest {
     return states.params(ProviderStates.TOGGLE_TOGGLES_SMOKE_IS_DECLARED);
   }
 
-  @State("toggle githost-go-ci-reads is declared")
-  Map<String, String> toggleGithostGoCiReadsIsDeclared() {
-    return states.params(ProviderStates.declared("githost-go-ci-reads"));
-  }
-
-  @State("toggle githost-go-api-reads is declared")
-  Map<String, String> toggleGithostGoApiReadsIsDeclared() {
-    return states.params(ProviderStates.declared("githost-go-api-reads"));
-  }
-
-  @State("toggle githost-go-agent-reads is declared")
-  Map<String, String> toggleGithostGoAgentReadsIsDeclared() {
-    return states.params(ProviderStates.declared("githost-go-agent-reads"));
-  }
-
-  @State("toggle githost-go-writes is declared")
-  Map<String, String> toggleGithostGoWritesIsDeclared() {
-    return states.params(ProviderStates.declared("githost-go-writes"));
-  }
-
   @State(ProviderStates.A_TOGGLE_SLUG_IS_NOT_DECLARED)
   Map<String, String> aToggleSlugIsNotDeclared() {
     return states.params(ProviderStates.A_TOGGLE_SLUG_IS_NOT_DECLARED);

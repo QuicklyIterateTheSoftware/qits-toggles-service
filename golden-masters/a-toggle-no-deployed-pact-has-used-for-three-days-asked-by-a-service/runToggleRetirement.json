@@ -4,28 +4,8 @@
   "used": [],
   "filed": [
     {
-      "slug": "githost-go-agent-reads",
-      "ticket": "qits-100",
-      "unusedSince": "2026-01-01T00:00:00Z"
-    },
-    {
-      "slug": "githost-go-api-reads",
-      "ticket": "qits-101",
-      "unusedSince": "2026-01-01T00:00:00Z"
-    },
-    {
-      "slug": "githost-go-ci-reads",
-      "ticket": "qits-102",
-      "unusedSince": "2026-01-01T00:00:00Z"
-    },
-    {
-      "slug": "githost-go-writes",
-      "ticket": "qits-103",
-      "unusedSince": "2026-01-01T00:00:00Z"
-    },
-    {
       "slug": "toggles-smoke",
-      "ticket": "qits-104",
+      "ticket": "qits-100",
       "unusedSince": "2026-01-01T00:00:00Z"
     }
   ],
