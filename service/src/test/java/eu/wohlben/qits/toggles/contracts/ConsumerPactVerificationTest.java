@@ -125,6 +125,11 @@ class ConsumerPactVerificationTest {
     return states.params(ProviderStates.TOGGLE_TOGGLES_SMOKE_IS_DECLARED);
   }
 
+  @State("toggle workspaces-go is declared")
+  Map<String, String> toggleWorkspacesGoIsDeclared() {
+    return states.params(ProviderStates.declared("workspaces-go"));
+  }
+
   @State(ProviderStates.A_TOGGLE_SLUG_IS_NOT_DECLARED)
   Map<String, String> aToggleSlugIsNotDeclared() {
     return states.params(ProviderStates.A_TOGGLE_SLUG_IS_NOT_DECLARED);
