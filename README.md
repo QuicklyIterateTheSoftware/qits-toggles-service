@@ -77,6 +77,49 @@ kept (`USED`, `RECENT`, `TICKET_OPEN`, `TICKET_CLOSED`), dropped and failed.
 The list and read doors show each toggle's `lastUsedAt` and `removalTicket`. Golden-master state
 with both set: `a toggle has an open removal ticket, asked by an admin`, param `slug`.
 
+## Direct ingress (qits-3260)
+
+`toggles.qits.<domain>` is served by the private edge today. With `qits-ingress-core` the service
+takes its callers itself, so the edge can leave. Two switches, one release each:
+
+| `deployments.yml` | What happens |
+| --- | --- |
+| no `tls` key | Plain HTTP on 8080 behind the edge, no gate. |
+| `tls: wildcard` (now) | The deployer hands over the platform certificate. At run time the library turns on TLS on 443 (`certificate_reload: restart`), the gate on 8080 and 443, CORS, 421 for a TLS request to another name, and a 5 s shutdown delay. The edge still owns the name and proxies to 8080 with a bearer, which the gate accepts. |
+| `tls: wildcard` and `ingress: direct` | The cutover: qits-dns points the name at the service. Nothing changes inside it. |
+
+**The gate** accepts a `qits-platform` JWT, a `qits_tok_` (as a bearer or a Basic password,
+introspected at idp with this service's own idp client), `Basic oauth2:<JWT>` and a Basic client id
+and secret. The routes always see `Authorization: Bearer <JWT>`, so `@RolesAllowed` judges as
+before. Without a credential only `/toggles/q/health/*` answers, and the paths below; anything else is
+401. If idp cannot be reached, the answer is 503. Inbound `X-Qits-*` headers are dropped unless the
+caller holds a `qits:system` JWT.
+
+**No anonymous path and no session path.** Toggles declares no `api-docs`, so no page is opened with the
+session cookie alone.
+
+**What the native image resolves.** A native image reads `application.properties` (and
+`META-INF/microprofile-config.properties`) at ordinal 0; the JVM build at 250. A line there for one
+of the library's keys could hold in every test and not ship. `NativeConfigResolutionTest` resolves
+the configuration the way the native image does and fails on such a line.
+
+**Every caller, proven on 8080 and 443** (`ingress/IngressCallersTest`), in the credential form its
+code sends:
+
+| Caller | Credential | What the test does |
+| --- | --- | --- |
+| qits-workspaces-goservice's drain (`internal/drain/toggle.go`) | its client-credentials JWT (`qits:system`) | `GET /toggles/api/toggle/workspaces-go/boolean` answers 200. It reads any other answer as "off", so a wrong 401 would turn the drain off without an error. |
+| qits-orchestrator's gc retirement step | `qits:system` JWT | `POST /toggles/api/retirement/runs` passes the gate; a person's JWT gets the route's 403 |
+| The landing app (`toggles.operations.ts`) | a person's JWT, from the landing origin | CORS preflight and the toggle list |
+| The `qits` CLI and its MCP service (`TogglesApi`) | a person's JWT; a `qits_tok_` in a container | the toggle list |
+| The deployer's probe | none | `/toggles/q/health/ready`; everything else is 401 |
+
+The gate's idp calls are in the idp pact, made by the library's own `IdpCalls` in
+`IngressIdpPactTest`.
+
+**Revert:** delete `tls: wildcard`, or set `QITS_INGRESS_TLS_ENABLED=false` with `qits deployments
+settings set` and deploy again.
+
 ## Layout
 
 - `domain/` — the `toggles` datasource and its Flyway lineage (`db/toggles/migration`, schema

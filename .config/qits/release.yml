@@ -34,5 +34,7 @@ contracts:
   application: qits-toggles
   golden-masters: { from: golden-masters/, packages: [maven, npm, go] }
   pacts:
+    # What qits-ingress-core's gate asks qits-idp-service (qits-3260, IdpPactTest).
+    qits-idp-service: { packages: [maven] }
     qits-maintenance-service: { packages: [maven] }
     qits-projects-service: { packages: [maven] }
