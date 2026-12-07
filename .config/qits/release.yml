@@ -14,7 +14,9 @@ artifacts:
 userflows: qits-toggles
 
 # The provider golden masters: the platform packages `golden-masters/` as
-# `eu.wohlben.qits:qits-toggles-golden-masters` (maven) and `@qits/toggles-golden-masters` (npm).
+# `eu.wohlben.qits:qits-toggles-golden-masters` (maven), `@qits/toggles-golden-masters` (npm) and
+# the Go module `qits.<QITS_DOMAIN>/qits-toggles-golden-masters`, which Go consumers build their
+# pacts from (qits-3348).
 # contracts/GoldenMasterRecordingTest records them. A consumer of a toggle pins them and writes its
 # pact for `GET /toggles/api/toggle/<slug>/boolean`; the retirement reads those pacts (epic
 # qits-2542).
@@ -30,7 +32,7 @@ userflows: qits-toggles
 # No entity map and no entity diagram: the store is plain JDBC, so there is no @Entity to map.
 contracts:
   application: qits-toggles
-  golden-masters: { from: golden-masters/, packages: [maven, npm] }
+  golden-masters: { from: golden-masters/, packages: [maven, npm, go] }
   pacts:
     qits-maintenance-service: { packages: [maven] }
     qits-projects-service: { packages: [maven] }
