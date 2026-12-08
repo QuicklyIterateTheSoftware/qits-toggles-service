@@ -7,11 +7,6 @@
       "slug": "toggles-smoke",
       "ticket": "qits-100",
       "unusedSince": "2026-01-01T00:00:00Z"
-    },
-    {
-      "slug": "workspaces-go",
-      "ticket": "qits-101",
-      "unusedSince": "2026-01-01T00:00:00Z"
     }
   ],
   "kept": [],

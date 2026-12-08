@@ -13,9 +13,6 @@ import org.junit.jupiter.api.Test;
  * (where they land after the cutover), each in the credential form its code sends:
  *
  * <ul>
- *   <li>qits-workspaces-goservice ({@code internal/drain/toggle.go}): its client-credentials JWT
- *       ({@code qits:system}) on {@code GET /toggles/api/toggle/workspaces-go/boolean}. It reads
- *       any answer but 200 as "off", so a wrong 401 would turn its drain off without an error.
  *   <li>qits-orchestrator's gc retirement step: a {@code qits:system} JWT on {@code POST
  *       /toggles/api/retirement/runs}.
  *   <li>The landing app ({@code toggles.operations.ts}): a person's JWT with CORS.
@@ -29,19 +26,6 @@ import org.junit.jupiter.api.Test;
 class IngressCallersTest extends IngressCallers {
 
   private static final String TOGGLES = "/toggles/api/toggles";
-
-  @Test
-  void theGoWorkspacesServiceEvaluatesItsToggleWithItsServiceJwt() throws Exception {
-    for (boolean ssl : PORTS) {
-      Answer answer =
-          send(
-              ssl,
-              HttpMethod.GET,
-              "/toggles/api/toggle/workspaces-go/boolean",
-              bearer(jwt("qits:system")));
-      assertEquals(200, answer.status(), port(ssl) + ": " + answer.text());
-    }
-  }
 
   @Test
   void theRetirementRunPassesTheGateAndTheRouteJudgesTheRole() throws Exception {
@@ -92,7 +76,7 @@ class IngressCallersTest extends IngressCallers {
       assertEquals(401, send(ssl, HttpMethod.GET, TOGGLES, Map.of()).status(), port(ssl));
       assertEquals(
           401,
-          send(ssl, HttpMethod.GET, "/toggles/api/toggle/workspaces-go/boolean", Map.of()).status(),
+          send(ssl, HttpMethod.GET, "/toggles/api/toggle/toggles-smoke/boolean", Map.of()).status(),
           port(ssl));
     }
   }

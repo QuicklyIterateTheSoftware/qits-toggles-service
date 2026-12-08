@@ -389,33 +389,6 @@
           }
         }
       ]
-    },
-    {
-      "name": "toggle workspaces-go is declared",
-      "slug": "toggle-workspaces-go-is-declared",
-      "params": {
-        "authorization": "Bearer contract-qits-consumer",
-        "slug": "workspaces-go"
-      },
-      "dependsOn": [],
-      "operations": [
-        {
-          "operationId": "getToggleBoolean",
-          "method": "GET",
-          "path": "/toggles/api/toggle/{slug}/boolean",
-          "headers": {
-            "Authorization": "{authorization}"
-          },
-          "status": 200,
-          "file": "toggle-workspaces-go-is-declared/getToggleBoolean.json",
-          "frozen": {
-            "ids": [],
-            "instants": [],
-            "strings": [],
-            "listFilteredTo": null
-          }
-        }
-      ]
     }
   ]
 }

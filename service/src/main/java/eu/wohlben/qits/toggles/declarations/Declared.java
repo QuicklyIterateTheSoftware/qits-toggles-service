@@ -24,17 +24,4 @@ public class Declared {
               "Smoke toggle of qits-toggles itself: proves evaluation and, since no pact uses it,"
                   + " retirement live.")
           .defaultValue(false);
-
-  // --- the workspaces move to Go (epic qits-3328, qits-3349) --------------------------------------
-  // While off, new workspaces and agents are created on the Java workspaces service as before.
-  // Removed at the cutover, qits-3336.
-
-  /** New workspaces and agents go to the Go workspaces service. */
-  @Produces
-  static final Toggle WORKSPACES_GO =
-      Toggle.bool("workspaces-go")
-          .description(
-              "New workspaces and agents are created on the Go workspaces service (epic"
-                  + " qits-3328). Removed at the cutover, qits-3336.")
-          .defaultValue(false);
 }

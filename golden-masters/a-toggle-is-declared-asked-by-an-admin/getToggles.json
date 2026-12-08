@@ -16,23 +16,5 @@
     ],
     "lastUsedAt": null,
     "removalTicket": null
-  },
-  {
-    "slug": "workspaces-go",
-    "type": "BOOLEAN",
-    "description": "New workspaces and agents are created on the Go workspaces service (epic qits-3328). Removed at the cutover, qits-3336.",
-    "declaredDefault": false,
-    "firstDeclaredAt": "2026-01-01T00:00:00Z",
-    "version": 0,
-    "rules": [
-      {
-        "kind": "STATIC",
-        "value": false,
-        "userSubjects": null,
-        "afterInstant": null
-      }
-    ],
-    "lastUsedAt": null,
-    "removalTicket": null
   }
 ]

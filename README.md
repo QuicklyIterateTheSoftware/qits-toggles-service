@@ -108,7 +108,6 @@ code sends:
 
 | Caller | Credential | What the test does |
 | --- | --- | --- |
-| qits-workspaces-goservice's drain (`internal/drain/toggle.go`) | its client-credentials JWT (`qits:system`) | `GET /toggles/api/toggle/workspaces-go/boolean` answers 200. It reads any other answer as "off", so a wrong 401 would turn the drain off without an error. |
 | qits-orchestrator's gc retirement step | `qits:system` JWT | `POST /toggles/api/retirement/runs` passes the gate; a person's JWT gets the route's 403 |
 | The landing app (`toggles.operations.ts`) | a person's JWT, from the landing origin | CORS preflight and the toggle list |
 | The `qits` CLI and its MCP service (`TogglesApi`) | a person's JWT; a `qits_tok_` in a container | the toggle list |
