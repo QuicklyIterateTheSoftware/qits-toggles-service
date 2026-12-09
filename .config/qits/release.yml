@@ -38,3 +38,5 @@ contracts:
     qits-idp-service: { packages: [maven] }
     qits-maintenance-service: { packages: [maven] }
     qits-projects-service: { packages: [maven] }
+    # The certificate fetch of qits-certificates-client (qits-3258, CertificatesPactTest).
+    qits-certificates-service: { packages: [maven] }
