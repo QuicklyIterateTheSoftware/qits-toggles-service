@@ -23,8 +23,8 @@ memory: 256m
 #                telemetry exporters present.
 resources: postgresql:db:qits_toggles, idp:client
 
-# PRIVATE (qits-2714): served by qits-edge-private only, reached through the WireGuard tunnel or the
-# qits-private overlay, like every peer it calls and every caller it has. A service sits on exactly
+# PRIVATE (qits-2714): on qits-private only, reached directly at its own address through the
+# WireGuard gateway or the qits-private overlay, like every peer it calls and every caller it has. A service sits on exactly
 # one network (qits-2174), and the default, public, put this one on qits-net alone, where
 # maintenance.qits.<domain> and projects.qits.<domain> — both `exposure: private` — resolve to
 # nothing that answers: the retirement run's interactions read gave up on `HTTP connect timed out`
@@ -35,15 +35,13 @@ resources: postgresql:db:qits_toggles, idp:client
 # to the public server with the service.
 exposure: private
 
-# Direct ingress, release A (qits-3260): the deployer hands the service the platform certificate
+# Direct ingress (qits-3260): the deployer hands the service the platform certificate
 # (QITS_TLS_CERT_FILE, QITS_TLS_KEY_FILE, QITS_SERVED_HOSTS), and qits-ingress-core turns on TLS on
-# 443 and the gate on 8080 and 443. The edge still owns the name and proxies to 8080 with a bearer,
-# which the gate accepts. The cutover is a later release with `ingress: direct`. Revert: delete these
-# two lines, or set QITS_INGRESS_TLS_ENABLED=false with `qits deployments settings set`.
+# 443 and the gate on 8080 and 443. Callers reach 443 directly (`ingress: direct`, below). Revert:
+# delete these two lines, or set QITS_INGRESS_TLS_ENABLED=false with `qits deployments settings set`.
 tls: wildcard
 # DIRECT (qits-3289): callers reach this service directly, at its own address on the private
 # network, through the WireGuard gateway or from the overlay. The edges no longer serve the name.
-# Back to the edge: remove this line and release.
 ingress: direct
 # certificate_reload: memory (qits-3258): the service starts from the deployer's files, then
 # qits-certificates-client fetches each new certificate from qits-certificates and serves it from the
